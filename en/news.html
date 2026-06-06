@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — JSC «Liskisahar»</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* news styles */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .news-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .news-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+    .news-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .news-card:hover .news-image {
+      transform: scale(1.03);
+    }
+    .news-content {
+      padding: 1.5rem;
+    }
+    .news-date {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .news-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .news-excerpt {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .news-tag {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      margin-top: 0.75rem;
+    }
+    /* modal window for news */
+    .news-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .news-modal-overlay.hidden {
+      display: none;
+    }
+    .news-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      animation: modalSlide 0.3s ease;
+    }
+    .news-modal h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+    .news-modal .news-date {
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .news-modal .news-full-body {
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      transition: var(--transition);
+      float: right;
+    }
+    .modal-close:hover {
+      color: var(--color-primary);
+    }
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body data-page="news" data-lang="en">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">LS</span>
+        <span>Liskisahar</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Menu</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Home</a></li>
+          <li><a href="products.html" data-nav="products">Products</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="clients.html" data-nav="clients">Clients</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+          <li><a href="news.html" data-nav="news">News</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="headerActions">
+        <a href="../news.html" class="btn btn--ghost">RU</a>
+        <div id="authLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section class="section section--alt">
+      <div class="container">
+        <h1 class="section-title"><span>News and events</span></h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          Latest news, achievements and events of JSC «Liskisahar»
+        </p>
+
+        <div class="news-grid" id="newsGrid">
+          <!-- News will be inserted via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL WINDOW FOR NEWS ==================== -->
+  <div id="newsModal" class="news-modal-overlay hidden">
+    <div class="news-modal">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <div class="news-date" id="modalDate"></div>
+      <div class="news-full-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">History</a></li>
+            <li><a href="vacancies.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <ul>
+            <li><a href="products.html">Granulated sugar</a></li>
+            <li><a href="products.html">Pulp</a></li>
+            <li><a href="products.html">Molasses</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contacts</h3>
+          <p>
+            Liski, Zavodskaya str., 1<br>
+            <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br>
+            <a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a>
+          </p>
+        </div>
+        <div>
+          <h3>Social media</h3>
+          <ul>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">VK</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © JSC «Liskisahar», <span id="year"></span>. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    // News data array
+    const newsData = [
+      {
+        id: 1,
+        date: "March 18, 2026",
+        title: "Results of the 2025 processing season",
+        excerpt: "More than 720 thousand tons of beets processed — a record for the last 5 years. The quality of finished products is recognized as excellent.",
+        fullText: "The next processing campaign has ended. JSC «Liskisahar» processed more than 720 thousand tons of sugar beets — 5% above the plan. This is the best result in the last 5 years. The quality of finished products is recognized as excellent based on laboratory control results. We thank the entire team for their professionalism and hard work during the season! Next year, it is planned to increase processing capacity to 750 thousand tons.",
+        image: "../images/new1.jpg",
+        tag: "achievements"
+      },
+      {
+        id: 2,
+        date: "February 5, 2026",
+        title: "New packaging line launched",
+        excerpt: "Modern equipment increased packaging capacity by 30%. Investments — 180 million rubles.",
+        fullText: "An automatic sugar packaging line with a capacity of 1000 bags per hour was put into operation at the plant. This allowed to increase shipments by 30% and reduce waiting time for customers. Investments in the project amounted to 180 million rubles. The new line is equipped with an automatic weighing and packaging system, which eliminates the human factor and increases dosing accuracy.",
+        image: "../images/new2.jpg",
+        tag: "modernization"
+      },
+      {
+        id: 3,
+        date: "January 22, 2026",
+        title: "Export contract with Tajikistan",
+        excerpt: "5,000 tons of sugar to be sent to Tajikistan in the new season. First step towards systematic export to Central Asia.",
+        fullText: "JSC «Liskisahar» signed a contract for the supply of 5000 tons of granulated sugar to the Republic of Tajikistan. This is the first step towards systematic export to Central Asia. Shipments will begin in March 2026. A preliminary agreement on long-term cooperation has been reached. The company continues to expand its export geography.",
+        image: "../images/new3.jpeg",
+        tag: "export"
+      },
+      {
+        id: 4,
+        date: "December 10, 2025",
+        title: "ISO 22000 certification",
+        excerpt: "Confirmed compliance with international food safety standards.",
+        fullText: "The enterprise successfully passed the audit and received an ISO 22000:2018 certificate (food safety management system). This confirms the highest level of quality control at all stages of production — from raw material reception to finished product shipment. The certificate is valid until 2028.",
+        image: "../images/new3.jpg",
+        tag: "certification"
+      },
+      {
+        id: 5,
+        date: "November 25, 2025",
+        title: "Charity event for Liski schools",
+        excerpt: "10 tons of sugar donated to educational institutions of Liski for the New Year holidays.",
+        fullText: "JSC «Liskisahar» donated 10 tons of sugar to schools and kindergartens of Liski for the New Year holidays. The plant annually supports social institutions of the region. This year, the event covered 15 educational institutions. The plant management plans to expand the assistance program in 2026.",
+        image: "../images/new5.jpeg",
+        tag: "social responsibility"
+      },
+      {
+        id: 6,
+        date: "October 15, 2025",
+        title: "Participation in the Prodexpo-2026 exhibition",
+        excerpt: "New contracts and expansion of supply geography at the largest food exhibition in Moscow.",
+        fullText: "The company presented its products at the largest food exhibition in Moscow. 5 preliminary contracts were signed with new partners from Kazakhstan and Uzbekistan. The exhibition was visited by more than 500 potential customers. JSC «Liskisahar» products received high praise from industry experts.",
+        image: "../images/new6.jpg",
+        tag: "events"
+      }
+    ];
+
+    // Function for rendering news
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = newsData.map(news => `
+        <div class="news-card" data-news-id="${news.id}">
+          <img class="news-image" src="${news.image}" alt="${news.title}" loading="lazy">
+          <div class="news-content">
+            <div class="news-date">📅 ${news.date}</div>
+            <h3 class="news-title">${news.title}</h3>
+            <p class="news-excerpt">${news.excerpt}</p>
+            <span class="news-tag">${news.tag}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      // Add click handlers to cards
+      document.querySelectorAll('.news-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.getAttribute('data-news-id'));
+          const news = newsData.find(n => n.id === id);
+          if (news) {
+            openModal(news);
+          }
+        });
+      });
+    }
+    
+    // Opening modal window
+    function openModal(news) {
+      const modal = document.getElementById('newsModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDate = document.getElementById('modalDate');
+      const modalBody = document.getElementById('modalBody');
+      
+      modalTitle.textContent = news.title;
+      modalDate.textContent = `📅 ${news.date} • ${news.tag}`;
+      modalBody.textContent = news.fullText;
+      
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Closing modal window
+    function closeModal() {
+      const modal = document.getElementById('newsModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    // Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNews();
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Close modal with cross button
+      const closeBtn = document.getElementById('modalCloseBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+      
+      // Close by clicking on overlay
+      const modal = document.getElementById('newsModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      
+      // Close by Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('newsModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        }
+      });
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, signOut } from '../js/supabase.js';
+    
+    async function updateHeader() {
+        const { user } = await getCurrentUser();
+        const authLinks = document.getElementById('authLinks');
+        if (!authLinks) return;
+        
+        if (user) {
+            const userRole = user.user_metadata?.role || 'client';
+            const userPosition = user.user_metadata?.position;
+            let dashboardUrl = '../dashboard.html';
+            if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                dashboardUrl = '../manager.html';
+            }
+            authLinks.innerHTML = `
+                <a href="${dashboardUrl}" class="btn btn--ghost">👤 Personal account</a>
+                <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Logout</button>
+            `;
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = '../index.html';
+            });
+        } else {
+            authLinks.innerHTML = `
+                <a href="../login.html" class="btn btn--ghost">👤 Login</a>
+                <a href="../register.html" class="btn btn--ghost">📝 Register</a>
+            `;
+        }
+    }
+    
+    updateHeader();
+  </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест подключения к Supabase</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f2ef;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .success { color: #2e7d64; font-weight: bold; }
+        .error { color: #c0392b; font-weight: bold; }
+        .info { color: #d4a017; font-weight: bold; }
+        button {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #8a2a1f; }
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+        .log {
+            background: #2c2a29;
+            color: #e8e4e0;
+            padding: 12px;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 13px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧪 Тест подключения к Supabase</h1>
+
+    <div class="card">
+        <h2>📡 Проверка соединения</h2>
+        <button onclick="testConnection()">Проверить подключение</button>
+        <div id="connectionResult" class="log"></div>
+    </div>
+
+    <div class="card">
+        <h2>📝 Тестовая регистрация</h2>
+        <p>Введите данные для создания тестового пользователя:</p>
+        <input type="text" id="testName" placeholder="Имя (например: Тестовый Пользователь)">
+        <input type="email" id="testEmail" placeholder="Email (например: test@example.com)">
+        <input type="password" id="testPassword" placeholder="Пароль (минимум 6 символов)">
+        <button onclick="testSignUp()">Зарегистрироваться</button>
+        <div id="signupResult" class="log"></div>
+    </div>
+
+    <div class="card">
+        <h2>🔑 Тестовый вход</h2>
+        <p>Введите email и пароль для входа:</p>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Пароль">
+        <button onclick="testSignIn()">Войти</button>
+        <div id="loginResult" class="log"></div>
+    </div>
+
+    <script>
+        // ⬇️⬇️⬇️ ВАШИ ДАННЫЕ ⬇️⬇️⬇️
+        const SUPABASE_URL = 'https://pzlpyaqfpmdjkjwecmbh.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_qach888-3KNnf0Ig6gdh_w_rYH_0hiA';
+        // ⬆️⬆️⬆️ ВАШИ ДАННЫЕ ⬆️⬆️⬆️
+
+        function log(elementId, message, type = 'info') {
+            const el = document.getElementById(elementId);
+            if (el) {
+                const colors = { success: '#2e7d64', error: '#c0392b', info: '#d4a017' };
+                el.innerHTML = `<span style="color:${colors[type]}">${message}</span>`;
+            }
+        }
+
+        // Простая проверка подключения через fetch
+        window.testConnection = async () => {
+            log('connectionResult', '⏳ Проверка подключения...', 'info');
+            
+            try {
+                // Проверяем, доступен ли Supabase
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+                    method: 'GET',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+                
+                if (response.ok) {
+                    log('connectionResult', '✅ Подключение к Supabase работает! Сервер отвечает.', 'success');
+                } else {
+                    log('connectionResult', `⚠️ Сервер ответил с кодом: ${response.status}. Это нормально для теста.`, 'info');
+                }
+            } catch (err) {
+                log('connectionResult', `❌ Ошибка подключения: ${err.message}\n\nПроверьте:\n1. Интернет-соединение\n2. Правильность SUPABASE_URL\n3. Правильность ключа`, 'error');
+            }
+        };
+
+        // Регистрация через fetch (без SDK)
+        window.testSignUp = async () => {
+            const name = document.getElementById('testName').value;
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            
+            if (!name || !email || !password) {
+                log('signupResult', '❌ Заполните все поля!', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                log('signupResult', '❌ Пароль должен быть минимум 6 символов', 'error');
+                return;
+            }
+            
+            log('signupResult', '⏳ Отправка запроса...', 'info');
+            
+            try {
+                const response = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        data: { full_name: name }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('signupResult', `✅ Регистрация успешна! Пользователь: ${email}\n\nПроверьте почту для подтверждения.`, 'success');
+                } else {
+                    log('signupResult', `❌ Ошибка: ${data.msg || JSON.stringify(data)}`, 'error');
+                }
+            } catch (err) {
+                log('signupResult', `❌ Ошибка запроса: ${err.message}`, 'error');
+            }
+        };
+
+        // Вход через fetch (без SDK)
+        window.testSignIn = async () => {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                log('loginResult', '❌ Введите email и пароль!', 'error');
+                return;
+            }
+            
+            log('loginResult', '⏳ Отправка запроса...', 'info');
+            
+            try {
+                const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': SUPABASE_ANON_KEY
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const userName = data.user?.user_metadata?.full_name || data.user?.email || email;
+                    log('loginResult', `✅ Вход выполнен! Добро пожаловать, ${userName}!`, 'success');
+                } else {
+                    log('loginResult', `❌ Ошибка входа: ${data.msg || data.error_description || 'Неверный email или пароль'}`, 'error');
+                }
+            } catch (err) {
+                log('loginResult', `❌ Ошибка запроса: ${err.message}`, 'error');
+            }
+        };
+        
+        // Автоматическая проверка при загрузке страницы
+        window.onload = () => {
+            testConnection();
+        };
+    </script>
+</body>
+</html>

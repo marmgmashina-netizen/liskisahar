@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АО «Лискисахар» — лидер сахарной промышленности</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    .product-img {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem auto;
+      background: linear-gradient(145deg, #f0ece7, #e8e2db);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+      background: linear-gradient(145deg, #e8e2db, #ddd6ce);
+    }
+    /* Стили для аккордеона FAQ */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-text);
+      background: white;
+      transition: var(--transition);
+    }
+    .faq-question:hover {
+      background: #faf8f6;
+    }
+    .faq-question span {
+      flex: 1;
+    }
+    .faq-icon {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      transition: transform 0.3s ease;
+      width: 24px;
+      text-align: center;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      padding: 0 1.5rem;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--color-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .faq-question {
+        padding: 1rem;
+        font-size: 0.9rem;
+      }
+      .faq-answer {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="index" data-lang="ru">
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">ЛС</span>
+        <span>Лискисахар</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Меню</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Главная</a></li>
+          <li><a href="products.html" data-nav="products">Продукция</a></li>
+          <li><a href="about.html" data-nav="about">О заводе</a></li>
+          <li><a href="clients.html" data-nav="clients">Клиенты</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Вакансии</a></li>
+          <li><a href="news.html" data-nav="news">Новости</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="headerActions">
+        <a href="en/index.html" class="btn btn--ghost">EN</a>
+        <div id="authLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero-блок -->
+    <section class="hero">
+      <div class="hero__bg"></div>
+      <div class="container hero__inner">
+        <h1>Лидер сахарной промышленности <span style="color: var(--color-accent);">Черноземья</span></h1>
+        <p class="lead">АО «Лискисахар» — качество, проверенное временем. Современные технологии переработки свёклы и выпуск продукции высшего стандарта с 1965 года.</p>
+        <a href="about.html" class="btn btn--primary">Узнать больше →</a>
+      </div>
+    </section>
+
+    <!-- Цифры и факты -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>Цифры и факты</span></h2>
+        <div class="grid-3">
+          <div class="card stat-card fade-in">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">тыс. тонн сахара в год</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">Стабильное производство без сезонных сбоев</p>
+          </div>
+          <div class="card stat-card fade-in">
+            <div class="stat-number">300+</div>
+            <div class="stat-label">сотрудников</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">Опытная команда профессионалов</p>
+          </div>
+          <div class="card stat-card fade-in">
+            <div class="stat-number">1968</div>
+            <div class="stat-label">год основания</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">Более 55 лет на рынке</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Продукция -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>Наша продукция</span></h2>
+        <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="images/sahar.jpg" alt="Сахарный песок" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Сахарный песок</h3>
+            <p>Белый кристаллический сахар высшего сорта. Идеален для кондитерских фабрик, напитков и розничных сетей.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">ГОСТ 33222-2015</span>
+              <span class="tag">фасовка 50 кг</span>
+            </div>
+          </div>
+
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="images/gom.jpg" alt="Жом свекловичный" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Жом свекловичный</h3>
+            <p>Гранулированный и рассыпной жом — ценный корм для КРС. Высокое содержание клетчатки.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">кормовой продукт</span>
+              <span class="tag">биг-бэги 800 кг</span>
+            </div>
+          </div>
+
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="images/patoka.jpg" alt="Патока" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Патока (меласса)</h3>
+            <p>Патока кормовая и техническая. Используется в животноводстве, производстве дрожжей, биоэтанола.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">сахароза 48%</span>
+              <span class="tag">налив</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="products.html" class="btn btn--primary">Вся продукция →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>Почему выбирают нас</span></h2>
+        <div class="grid-3">
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">✅</div>
+            <h3>Качество</h3>
+            <p style="color: var(--color-muted);">Многоступенчатый контроль на всех этапах производства.</p>
+          </div>
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚚</div>
+            <h3>Логистика</h3>
+            <p style="color: var(--color-muted);">Отгрузка ж/д и автотранспортом. Собственный парк вагонов.</p>
+          </div>
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌍</div>
+            <h3>Экспорт</h3>
+            <p style="color: var(--color-muted);">Поставки в Казахстан, Киргизию, Таджикистан и другие страны.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (АККОРДЕОН) ==================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>Часто задаваемые вопросы</span></h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Как оформить заказ на продукцию?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Перейдите в раздел «Продукция», выберите нужный товар, нажмите кнопку «Заказать», укажите количество и заполните форму. После оформления с вами свяжется менеджер.</div>
+          </div>
+         
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Нужно ли регистрироваться для оформления заказа?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Да, для оформления заказа необходима регистрация. Это позволяет отслеживать историю заказов и получать статус отгрузки.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Как узнать статус моего заказа?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Войдите в «Личный кабинет», где отображается история всех заказов с актуальными статусами: новый, в обработке, отгружен.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Осуществляете ли вы доставку в регионы?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Да, мы доставляем продукцию по всей России и в страны СНГ. Доставка осуществляется автомобильным и железнодорожным транспортом.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Как откликнуться на вакансию?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Перейдите в раздел «Вакансии», выберите подходящую позицию и нажмите кнопку «Откликнуться». Заполните форму и прикрепите резюме.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h3>О компании</h3>
+          <ul>
+            <li><a href="about.html">История</a></li>
+            <li><a href="vacancies.html">Карьера</a></li>
+            <li><a href="news.html">Новости</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Продукция</h3>
+          <ul>
+            <li><a href="products.html">Сахарный песок</a></li>
+            <li><a href="products.html">Жом</a></li>
+            <li><a href="products.html">Патока</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <p>
+            г. Лиски, ул. Заводская, 1<br>
+            <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br>
+            <a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a>
+          </p>
+        </div>
+        <div>
+          <h3>Соцсети</h3>
+          <ul>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">ВКонтакте</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © АО «Лискисахар», <span id="year"></span>. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Аккордеон для FAQ
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const parent = question.parentElement;
+        parent.classList.toggle('active');
+      });
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, signOut } from './js/supabase.js';
+    
+    async function updateHeader() {
+        const { user } = await getCurrentUser();
+        const authLinks = document.getElementById('authLinks');
+        if (!authLinks) return;
+        
+        if (user) {
+            const userRole = user.user_metadata?.role || 'client';
+            const userPosition = user.user_metadata?.position;
+            let dashboardUrl = 'dashboard.html';
+            if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                dashboardUrl = 'manager.html';
+            }
+            authLinks.innerHTML = `
+                <a href="${dashboardUrl}" class="btn btn--ghost">👤 Личный кабинет</a>
+                <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Выйти</button>
+            `;
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = 'index.html';
+            });
+        } else {
+            authLinks.innerHTML = `
+                <a href="login.html" class="btn btn--ghost">👤 Войти</a>
+                <a href="register.html" class="btn btn--ghost">📝 Регистрация</a>
+            `;
+        }
+    }
+    
+    updateHeader();
+  </script>
+</body>
+</html>

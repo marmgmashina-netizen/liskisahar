@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новости — АО «Лискисахар»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* стили для новостей */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .news-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .news-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+    .news-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .news-card:hover .news-image {
+      transform: scale(1.03);
+    }
+    .news-content {
+      padding: 1.5rem;
+    }
+    .news-date {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .news-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .news-excerpt {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .news-tag {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      margin-top: 0.75rem;
+    }
+    /* модальное окно для новостей */
+    .news-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .news-modal-overlay.hidden {
+      display: none;
+    }
+    .news-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      animation: modalSlide 0.3s ease;
+    }
+    .news-modal h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+    .news-modal .news-date {
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .news-modal .news-full-body {
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      transition: var(--transition);
+      float: right;
+    }
+    .modal-close:hover {
+      color: var(--color-primary);
+    }
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body data-page="news" data-lang="ru">
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">ЛС</span>
+        <span>Лискисахар</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Меню</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Главная</a></li>
+          <li><a href="products.html" data-nav="products">Продукция</a></li>
+          <li><a href="about.html" data-nav="about">О заводе</a></li>
+          <li><a href="clients.html" data-nav="clients">Клиенты</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Вакансии</a></li>
+          <li><a href="news.html" data-nav="news">Новости</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="en/news.html" class="btn btn--ghost">EN</a>
+	<a href="login.html" class="btn btn--ghost">👤 Войти</a>
+       </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main>
+    <section class="section section--alt">
+      <div class="container">
+        <h1 class="section-title"><span>Новости и события</span></h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          Актуальные новости, достижения и события АО «Лискисахар»
+        </p>
+
+        <div class="news-grid" id="newsGrid">
+          <!-- Новости будут вставлены через JS, но для надёжности продублируем HTML -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ДЛЯ НОВОСТЕЙ ==================== -->
+  <div id="newsModal" class="news-modal-overlay hidden">
+    <div class="news-modal">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <div class="news-date" id="modalDate"></div>
+      <div class="news-full-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h3>О компании</h3>
+          <ul>
+            <li><a href="about.html">История</a></li>
+            <li><a href="vacancies.html">Карьера</a></li>
+            <li><a href="news.html">Новости</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Продукция</h3>
+          <ul>
+            <li><a href="products.html">Сахарный песок</a></li>
+            <li><a href="products.html">Жом</a></li>
+            <li><a href="products.html">Патока</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <p>
+            г. Лиски, ул. Заводская, 1<br>
+            <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br>
+            <a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a>
+          </p>
+        </div>
+        <div>
+          <h3>Соцсети</h3>
+          <ul>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">ВКонтакте</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © АО «Лискисахар», <span id="year"></span>. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Данные новостей (массив объектов)
+    const newsData = [
+      {
+        id: 1,
+        date: "18 марта 2026",
+        title: "Итоги переработки сезона 2025",
+        excerpt: "Переработано более 720 тыс. тонн свёклы — рекорд за последние 5 лет. Качество готовой продукции признано отличным.",
+        fullText: "Завершилась очередная переработочная кампания. АО «Лискисахар» переработало более 720 тыс. тонн сахарной свёклы — на 5% выше плана. Это лучший показатель за последние 5 лет. Качество готовой продукции признано отличным по результатам лабораторного контроля. Благодарим всю команду за профессионализм и напряжённую работу в сезон! В следующем году планируется увеличение мощностей переработки до 750 тыс. тонн.",
+        image: "images/new1.jpg",
+        tag: "достижения"
+      },
+      {
+        id: 2,
+        date: "5 февраля 2026",
+        title: "Новая линия фасовки запущена",
+        excerpt: "Современное оборудование увеличило мощность фасовки на 30%. Инвестиции — 180 млн рублей.",
+        fullText: "На заводе введена в эксплуатацию автоматическая линия фасовки сахарного песка мощностью 1000 мешков в час. Это позволило увеличить отгрузки на 30% и сократить время ожидания для клиентов. Инвестиции в проект составили 180 млн рублей. Новая линия оснащена системой автоматического взвешивания и упаковки, что исключает человеческий фактор и повышает точность дозирования.",
+        image: "images/new2.jpg",
+        tag: "модернизация"
+      },
+      {
+        id: 3,
+        date: "22 января 2026",
+        title: "Экспортный контракт с Таджикистаном",
+        excerpt: "5 000 тонн сахара отправится в Таджикистан в новом сезоне. Первый шаг к системному экспорту в Центральную Азию.",
+        fullText: "АО «Лискисахар» подписало контракт на поставку 5000 тонн сахарного песка в Республику Таджикистан. Это первый шаг к системному экспорту в Центральную Азию. Отгрузки начнутся в марте 2026 года. Достигнута предварительная договорённость о долгосрочном сотрудничестве. Компания продолжает расширять географию экспортных поставок.",
+        image: "images/new3.jpeg",
+        tag: "экспорт"
+      },
+      {
+        id: 4,
+        date: "10 декабря 2025",
+        title: "Сертификация по стандарту ISO 22000",
+        excerpt: "Подтвердили соответствие международным стандартам безопасности пищевой продукции.",
+        fullText: "Предприятие успешно прошло аудит и получило сертификат соответствия ISO 22000:2018 (система менеджмента безопасности пищевой продукции). Это подтверждает высочайший уровень контроля качества на всех этапах производства — от приёмки сырья до отгрузки готовой продукции. Сертификат действителен до 2028 года.",
+        image: "images/new3.jpg",
+        tag: "сертификация"
+      },
+      {
+        id: 5,
+        date: "25 ноября 2025",
+        title: "Благотворительная акция для школ Лиски",
+        excerpt: "10 тонн сахара передано в образовательные учреждения Лиски к новогодним праздникам.",
+        fullText: "АО «Лискисахар» передало 10 тонн сахара в школы и детские сады города Лиски к новогодним праздникам. Завод ежегодно поддерживает социальные учреждения региона. В этом году акция охватила 15 образовательных учреждений. Руководство завода планирует расширить программу помощи в 2026 году.",
+        image: "images/new5.jpeg",
+        tag: "социальная ответственность"
+      },
+      {
+        id: 6,
+        date: "15 октября 2025",
+        title: "Участие в выставке «Продэкспо-2026»",
+        excerpt: "Новые контракты и расширение географии поставок на крупнейшей продовольственной выставке в Москве.",
+        fullText: "Компания представила свою продукцию на крупнейшей продовольственной выставке в Москве. Заключено 5 предварительных контрактов с новыми партнёрами из Казахстана и Узбекистана. Выставку посетили более 500 потенциальных клиентов. Продукция АО «Лискисахар» получила высокие оценки отраслевых экспертов.",
+        image: "images/new6.jpg",
+        tag: "события"
+      }
+    ];
+
+    // Функция для рендеринга новостей
+    function renderNews() {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = newsData.map(news => `
+        <div class="news-card" data-news-id="${news.id}">
+          <img class="news-image" src="${news.image}" alt="${news.title}" loading="lazy">
+          <div class="news-content">
+            <div class="news-date">📅 ${news.date}</div>
+            <h3 class="news-title">${news.title}</h3>
+            <p class="news-excerpt">${news.excerpt}</p>
+            <span class="news-tag">${news.tag}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      // Добавляем обработчики кликов на карточки
+      document.querySelectorAll('.news-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = parseInt(card.getAttribute('data-news-id'));
+          const news = newsData.find(n => n.id === id);
+          if (news) {
+            openModal(news);
+          }
+        });
+      });
+    }
+    
+    // Открытие модального окна
+    function openModal(news) {
+      const modal = document.getElementById('newsModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDate = document.getElementById('modalDate');
+      const modalBody = document.getElementById('modalBody');
+      
+      modalTitle.textContent = news.title;
+      modalDate.textContent = `📅 ${news.date} • ${news.tag}`;
+      modalBody.textContent = news.fullText;
+      
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Закрытие модального окна
+    function closeModal() {
+      const modal = document.getElementById('newsModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNews();
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Закрытие модалки через крестик
+      const closeBtn = document.getElementById('modalCloseBtn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+      
+      // Закрытие по клику на оверлей
+      const modal = document.getElementById('newsModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      
+      // Закрытие по Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('newsModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        }
+      });
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, signOut } from './js/supabase.js';
+    
+    async function updateHeader() {
+        const { user } = await getCurrentUser();
+        const authLinks = document.getElementById('authLinks');
+        if (!authLinks) return;
+        
+        if (user) {
+            const userRole = user.user_metadata?.role || 'client';
+            const userPosition = user.user_metadata?.position;
+            let dashboardUrl = 'dashboard.html';
+            if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                dashboardUrl = 'manager.html';
+            }
+            authLinks.innerHTML = `
+                <a href="${dashboardUrl}" class="btn btn--ghost">👤 Личный кабинет</a>
+                <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Выйти</button>
+            `;
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = 'index.html';
+            });
+        } else {
+            authLinks.innerHTML = `
+                <a href="login.html" class="btn btn--ghost">👤 Войти</a>
+                <a href="register.html" class="btn btn--ghost">📝 Регистрация</a>
+            `;
+        }
+    }
+    
+    updateHeader();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "n1",
+    "date": "2026-03-18",
+    "title": "Итоги переработочной кампании",
+    "title_en": "Processing campaign results",
+    "summary": "АО «Лискисахар» успешно завершило основной этап переработки сырья текущего сезона.",
+    "summary_en": "JSC Liskisahar has successfully completed the main stage of processing this season’s raw materials.",
+    "body": "АО «Лискисахар» подвело итоги переработочной кампании. Предприятие обеспечило стабильный выпуск продукции в соответствии с плановыми показателями, сохранив высокое качество кристаллического сахара. Работа цехов была организована в непрерывном режиме с соблюдением требований промышленной безопасности и экологических норм. Руководство компании выражает благодарность коллективу за слаженную работу и профессионализм.",
+    "body_en": "JSC Liskisahar has summarized the processing campaign. The plant maintained stable output against plan while preserving high quality crystal sugar. Shops operated continuously with industrial safety and environmental requirements observed. Management thanks the team for coordinated work and professionalism."
+  },
+  {
+    "id": "n2",
+    "date": "2026-02-05",
+    "title": "Модернизация линии упаковки",
+    "title_en": "Packaging line upgrade",
+    "summary": "На заводе завершён монтаж нового оборудования на участке упаковки.",
+    "summary_en": "Installation of new equipment on the packaging line has been completed.",
+    "body": "На АО «Лискисахар» завершена модернизация участка упаковки. Установлено новое оборудование, позволяющее повысить точность дозирования и скорость формирования готовой продукции. Это снижает нагрузку на персонал и улучшает условия труда. Ввод оборудования прошёл по графику, производственный процесс не прерывался.",
+    "body_en": "JSC Liskisahar has completed packaging area modernization. New equipment improves dosing accuracy and finished goods throughput. This reduces strain on staff and improves working conditions. Commissioning followed schedule without stopping production."
+  },
+  {
+    "id": "n3",
+    "date": "2026-01-22",
+    "title": "Семинар по охране труда",
+    "title_en": "Occupational safety seminar",
+    "summary": "Для сотрудников проведён очередной цикл обучения по охране труда и пожарной безопасности.",
+    "summary_en": "Staff completed another training cycle on occupational health and fire safety.",
+    "body": "Для работников АО «Лискисахар» организован семинар по охране труда и действиям в чрезвычайных ситуациях. Программа включала практические занятия и повторение инструкций по работе на производственных участках. Цель мероприятия — поддержание высокой культуры безопасности и предупреждение производственного травматизма.",
+    "body_en": "JSC Liskisahar held a seminar on occupational safety and emergency response. The program included practical exercises and review of shop floor procedures. The goal is to maintain a strong safety culture and prevent workplace injuries."
+  },
+  {
+    "id": "n4",
+    "date": "2025-12-10",
+    "title": "Поставки для региональных партнёров",
+    "title_en": "Deliveries for regional partners",
+    "summary": "Компания расширила географию отгрузок продукции для ключевых клиентов.",
+    "summary_en": "The company expanded shipment geography for key customers.",
+    "body": "АО «Лискисахар» продолжает развивать сотрудничество с предприятиями пищевой промышленности и торговыми сетями региона. В предыдущем квартале были согласованы дополнительные объёмы поставок и графики отгрузок. Логистическая служба работает в режиме, обеспечивающем своевременную доставку продукции партнёрам.",
+    "body_en": "JSC Liskisahar continues developing cooperation with regional food businesses and retail chains. Last quarter, additional volumes and shipment schedules were agreed. Logistics operates to ensure timely delivery to partners."
+  }
+]

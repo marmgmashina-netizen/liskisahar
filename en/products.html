@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — JSC «Liskisahar»</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    .product-img {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem auto;
+      background: linear-gradient(145deg, #f0ece7, #e8e2db);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    .product-card {
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card p {
+      flex-grow: 1;
+      color: var(--color-muted);
+    }
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 0.5rem 0;
+    }
+    .order-btn {
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .cert-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid var(--color-border);
+    }
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .cert-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .cert-title {
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+    .cert-desc {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .cert-badge {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .review-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .review-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+    }
+    .review-info h4 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .review-company {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .stars {
+      color: var(--color-accent);
+      letter-spacing: 2px;
+      margin: 0.5rem 0;
+    }
+    .review-text {
+      color: var(--color-muted);
+      line-height: 1.5;
+      font-style: italic;
+    }
+    .review-date {
+      font-size: 0.7rem;
+      color: var(--color-muted);
+      margin-top: 1rem;
+      text-align: right;
+    }
+    .order-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .order-modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+    .order-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      animation: modalSlide 0.3s ease;
+      position: relative;
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .counter-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--color-primary);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .counter-btn:hover {
+      background: var(--color-primary-dark);
+    }
+    .counter-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      min-width: 60px;
+      text-align: center;
+    }
+    .order-total {
+      background: #f0ede8;
+      border-radius: 20px;
+      padding: 0.8rem;
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      font-family: inherit;
+    }
+    .modal-footer-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: var(--color-muted);
+      margin-top: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-muted);
+    }
+    .modal-close:hover {
+      color: var(--color-primary);
+    }
+    /* Modal for certificates */
+    .cert-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-modal-overlay.hidden {
+      display: none;
+    }
+    .cert-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 550px;
+      width: 90%;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .cert-modal img {
+      max-width: 100%;
+      border-radius: 16px;
+      margin: 1rem 0;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body data-page="products" data-lang="en">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">LS</span>
+        <span>Liskisahar</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Menu</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Home</a></li>
+          <li><a href="products.html" data-nav="products">Products</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="clients.html" data-nav="clients">Clients</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+          <li><a href="news.html" data-nav="news">News</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="headerActions">
+        <a href="../products.html" class="btn btn--ghost">RU</a>
+        <div id="authLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <!-- Products -->
+    <section class="section section--alt">
+      <div class="container">
+        <h1 class="section-title"><span>Our products</span></h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto; color: var(--color-muted);">
+          JSC «Liskisahar» produces high-quality products for the food industry, agriculture and export.
+        </p>
+
+        <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          
+          <div class="card product-card">
+            <div class="product-img">
+              <img src="../images/sahar.jpg" alt="Granulated sugar" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Granulated sugar</h3>
+            <p>White crystalline sugar of the highest grade. Ideal for confectionery factories, beverages and retail chains.</p>
+            <div class="price">45 ₽ / kg</div>
+            <button class="btn btn--primary order-btn" data-product="Granulated sugar" data-price="45">📦 Order</button>
+          </div>
+
+          <div class="card product-card">
+            <div class="product-img">
+              <img src="../images/gom.jpg" alt="Beet pulp" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Beet pulp</h3>
+            <p>Granulated and loose pulp — a valuable feed for cattle. High fiber content.</p>
+            <div class="price">8 ₽ / kg</div>
+            <button class="btn btn--primary order-btn" data-product="Beet pulp" data-price="8">📦 Order</button>
+          </div>
+
+          <div class="card product-card">
+            <div class="product-img">
+              <img src="../images/patoka.jpg" alt="Molasses" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Molasses</h3>
+            <p>Feed and industrial molasses. Used in livestock farming, yeast production, bioethanol.</p>
+            <div class="price">12 ₽ / kg</div>
+            <button class="btn btn--primary order-btn" data-product="Molasses" data-price="12">📦 Order</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUALITY CERTIFICATES ==================== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>🏅 Quality certificates</span></h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          All products are certified and comply with international standards
+        </p>
+
+        <div class="certificates-grid">
+          <!-- ISO certificate (HCC-RU-AZH41-H-00165-25) -->
+          <div class="cert-card" data-cert="iso">
+            <div class="cert-icon">📄</div>
+            <div class="cert-title">HCC-RU-AZH41-H-00165-25</div>
+            <div class="cert-desc">Food safety management system</div>
+            <span class="cert-badge">valid until 2028</span>
+          </div>
+          <!-- EAEU Declaration of Conformity -->
+          <div class="cert-card" data-cert="eaeu">
+            <div class="cert-icon">📜</div>
+            <div class="cert-title">EAEU Declaration of Conformity</div>
+            <div class="cert-desc">Product quality confirmation for the Eurasian Union market</div>
+            <span class="cert-badge">valid until 2027</span>
+          </div>
+          <!-- Environmental certificate -->
+          <div class="cert-card" data-cert="eco">
+            <div class="cert-icon">🌱</div>
+            <div class="cert-title">Environmental certificate</div>
+            <div class="cert-desc">Products are safe for the environment</div>
+            <span class="cert-badge">eco-standard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS ==================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>⭐ Customer reviews</span></h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          Over 200 satisfied partners across Russia and the CIS
+        </p>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">A</div>
+              <div class="review-info">
+                <h4>Anna Smirnova</h4>
+                <div class="review-company">Confectionery factory «Sweet Life»</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«We have been cooperating with Liskisahar for over 5 years. The sugar is consistently of high quality, the crystals are even, the color is white. Shipments are always on time. We recommend!»</p>
+            <div class="review-date">February 2026</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">M</div>
+              <div class="review-info">
+                <h4>Marat Karimov</h4>
+                <div class="review-company">LLP «Khlebprom», Kazakhstan</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Excellent supplier! We use beet pulp for cattle fattening. The nutritional value is high, animals gain weight well. Logistics are well established.»</p>
+            <div class="review-date">January 2026</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">E</div>
+              <div class="review-info">
+                <h4>Elena Vasnetsova</h4>
+                <div class="review-company">Coca-Cola HBC Russia</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«We have been cooperating since 2010. Not a single contract breach in all this time. The plant's laboratory confirms stable quality indicators. A reliable partner.»</p>
+            <div class="review-date">December 2025</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <div style="display: inline-block; background: white; border-radius: 999px; padding: 0.5rem 1.5rem; box-shadow: var(--shadow-sm);">
+            <span style="font-weight: 700;">★ 4.9 / 5</span> based on 186 reviews
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div id="orderModal" class="order-modal-overlay">
+    <div class="order-modal">
+      <button class="modal-close" id="closeOrderModalBtn">&times;</button>
+      <h2 style="margin-bottom: 0.5rem;">📦 Order placement</h2>
+      <p id="orderProductName" style="color: var(--color-primary); font-weight: 600;"></p>
+      
+      <div class="counter">
+        <button class="counter-btn" id="decrementBtn">−</button>
+        <span class="counter-value" id="quantityValue">1</span>
+        <button class="counter-btn" id="incrementBtn">+</button>
+      </div>
+      
+      <div class="order-total" id="totalPrice">Total: 0 ₽</div>
+      
+      <form id="orderForm">
+        <div class="form-group"><label>Your name *</label><input type="text" id="orderName" required placeholder="Ivan Petrov"></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="orderEmail" required placeholder="ivan@example.ru"></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" id="orderPhone" required placeholder="+7 (900) 123-45-67"></div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;">✅ Place order</button>
+        <div class="modal-footer-note">📞 Within an hour after placing your order, a manager will contact you</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATES MODAL ==================== -->
+  <div id="certModal" class="cert-modal-overlay hidden">
+    <div class="cert-modal">
+      <button class="modal-close" onclick="closeCertModal()">&times;</button>
+      <h2 id="certModalTitle"></h2>
+      <div id="certModalImage"></div>
+      <p id="certModalDesc"></p>
+      <button class="btn btn--primary" onclick="closeCertModal()" style="margin-top: 1rem;">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><h3>Company</h3><ul><li><a href="about.html">History</a></li><li><a href="vacancies.html">Careers</a></li><li><a href="news.html">News</a></li></ul></div>
+        <div><h3>Products</h3><ul><li><a href="products.html">Granulated sugar</a></li><li><a href="products.html">Pulp</a></li><li><a href="products.html">Molasses</a></li></ul></div>
+        <div><h3>Contacts</h3><p>Liski, Zavodskaya str., 1<br><a href="tel:+74739100000">+7 (47391) 0-00-00</a><br><a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a></p></div>
+        <div><h3>Social media</h3><ul><li><a href="#">Telegram</a></li><li><a href="#">VK</a></li><li><a href="#">YouTube</a></li></ul></div>
+      </div>
+      <div class="footer-copy">© JSC «Liskisahar», <span id="year"></span>. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script type="module">
+    import { getCurrentUser, createOrder } from '../js/supabase.js';
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // ==================== GOOGLE SHEETS SETUP ====================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzA7-YULtj3kJ6PncMiTj7009j7qypvrs5EnuknQwUWJmxTZBHAoofOcIyx81iqEsGpWQ/exec';
+    
+    async function sendToGoogleSheet(orderData) {
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            });
+            console.log('✅ Sent to Google');
+            return true;
+        } catch (error) {
+            console.warn('Error sending to Google:', error);
+            return true;
+        }
+    }
+    
+    // ==================== ORDER LOGIC ====================
+    let currentProduct = '', currentPrice = 0, currentQuantity = 1;
+    const modal = document.getElementById('orderModal');
+    const orderProductName = document.getElementById('orderProductName');
+    const quantityValue = document.getElementById('quantityValue');
+    const totalPriceSpan = document.getElementById('totalPrice');
+    const orderForm = document.getElementById('orderForm');
+    const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
+
+    function updateTotal() {
+      totalPriceSpan.textContent = `Total: ${currentPrice * currentQuantity} ₽`;
+      quantityValue.textContent = currentQuantity;
+    }
+
+    function openOrderModal(product, price) {
+      currentProduct = product;
+      currentPrice = price;
+      currentQuantity = 1;
+      orderProductName.textContent = `${product} — ${price} ₽/kg`;
+      updateTotal();
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      orderForm.reset();
+      currentQuantity = 1;
+    }
+
+    if (closeOrderModalBtn) closeOrderModalBtn.onclick = closeOrderModal;
+
+    document.getElementById('decrementBtn').onclick = () => { if (currentQuantity > 1) { currentQuantity--; updateTotal(); } };
+    document.getElementById('incrementBtn').onclick = () => { currentQuantity++; updateTotal(); };
+
+    orderForm.onsubmit = async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('orderName').value.trim();
+      const email = document.getElementById('orderEmail').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const total = currentPrice * currentQuantity;
+      
+      if (!name || !email || !phone) { alert('Please fill in all fields'); return; }
+      if (!email.includes('@')) { alert('Please enter a valid email'); return; }
+      
+      const { user } = await getCurrentUser();
+      
+      if (!user) {
+        if (confirm('To place an order, you need to log in. Go to the login page?')) {
+          sessionStorage.setItem('pendingOrder', JSON.stringify({
+            product: currentProduct, quantity: currentQuantity, price: currentPrice,
+            name: name, email: email, phone: phone
+          }));
+          window.location.href = '../login.html';
+        }
+        return;
+      }
+      
+      try {
+        const { error } = await createOrder(user.id, currentProduct, currentQuantity, total, name, email, phone);
+        
+        if (error) {
+          console.error('Supabase error:', error);
+          alert('Error placing order. Please try again later.');
+          return;
+        }
+        
+        await sendToGoogleSheet({
+          product: currentProduct, quantity: currentQuantity, total: total,
+          clientName: name, clientEmail: email, clientPhone: phone
+        });
+        
+        alert(`✅ Order placed!\n\nProduct: ${currentProduct}\nQuantity: ${currentQuantity} kg\nTotal: ${total} ₽\n\nA manager will contact you shortly.`);
+        closeOrderModal();
+        
+      } catch (err) {
+        console.error('Error:', err);
+        alert('Error placing order. Please try again later.');
+      }
+    };
+
+    document.querySelectorAll('.order-btn').forEach(btn => {
+      btn.onclick = () => openOrderModal(btn.dataset.product, parseInt(btn.dataset.price));
+    });
+
+    modal.onclick = (e) => { if (e.target === modal) closeOrderModal(); };
+    
+    document.onkeydown = (e) => { if (e.key === 'Escape' && modal.classList.contains('show')) closeOrderModal(); };
+    
+    const pending = sessionStorage.getItem('pendingOrder');
+    if (pending) {
+      const order = JSON.parse(pending);
+      document.getElementById('orderName').value = order.name || '';
+      document.getElementById('orderEmail').value = order.email || '';
+      document.getElementById('orderPhone').value = order.phone || '';
+      openOrderModal(order.product, order.price);
+      currentQuantity = order.quantity;
+      updateTotal();
+      sessionStorage.removeItem('pendingOrder');
+    }
+
+    // ==================== CERTIFICATES ====================
+    const certModal = document.getElementById('certModal');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const certModalDesc = document.getElementById('certModalDesc');
+    const certModalImage = document.getElementById('certModalImage');
+
+    function openCertModal(certId) {
+      let title = '', desc = '', img = '';
+      if (certId === 'iso') {
+        title = 'Certificate of Conformity HCC-RU-AZH41-H-00165-25';
+        desc = 'Food safety management system certificate. Confirms compliance with ISO 22000:2018 requirements. Valid until 2028.';
+        img = '../images/sert1.png';
+      } else if (certId === 'eaeu') {
+        title = 'EAEU Declaration of Conformity';
+        desc = 'Declaration of conformity of products to the technical regulations of the Eurasian Economic Union. Valid until 2027.';
+        img = '../images/sert2.png';
+      } else if (certId === 'eco') {
+        title = 'Environmental Certificate';
+        desc = 'Certificate of compliance with environmental standards. Confirms product safety for the environment and compliance with environmental safety standards.';
+        img = '../images/ko3.png';
+      }
+      
+      certModalTitle.textContent = title;
+      certModalDesc.textContent = desc;
+      certModalImage.innerHTML = `<img src="${img}" alt="${title}" style="max-width: 100%; border-radius: 16px; margin: 1rem 0;">`;
+      certModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      certModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.cert-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const certId = card.getAttribute('data-cert');
+        if (certId) openCertModal(certId);
+      });
+    });
+
+    certModal.addEventListener('click', (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+  </script>
+  
+  <script type="module">
+    import { getCurrentUser, signOut } from '../js/supabase.js';
+    
+    async function updateHeader() {
+        const { user } = await getCurrentUser();
+        const authLinks = document.getElementById('authLinks');
+        if (!authLinks) return;
+        
+        if (user) {
+            const userRole = user.user_metadata?.role || 'client';
+            const userPosition = user.user_metadata?.position;
+            let dashboardUrl = '../dashboard.html';
+            if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                dashboardUrl = '../manager.html';
+            }
+            authLinks.innerHTML = `
+                <a href="${dashboardUrl}" class="btn btn--ghost">👤 Personal account</a>
+                <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Logout</button>
+            `;
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = '../index.html';
+            });
+        } else {
+            authLinks.innerHTML = `
+                <a href="../login.html" class="btn btn--ghost">👤 Login</a>
+                <a href="../register.html" class="btn btn--ghost">📝 Register</a>
+            `;
+        }
+    }
+    
+    updateHeader();
+  </script>
+</body>
+</html>

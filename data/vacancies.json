@@ -1,0 +1,46 @@
+[
+  {
+    "id": "op-line",
+    "title": "Оператор линии",
+    "title_en": "Line operator",
+    "salary": "от 55 000 ₽",
+    "salary_en": "from 55,000 ₽",
+    "requirements": "Среднее профессиональное образование, опыт работы на производстве приветствуется, ответственность, сменный график.",
+    "requirements_en": "Secondary vocational education; manufacturing experience is a plus; responsibility; shift work.",
+    "schedule": "2/2",
+    "schedule_en": "2/2"
+  },
+  {
+    "id": "lab",
+    "title": "Лаборант химического анализа",
+    "title_en": "Chemical analysis lab technician",
+    "salary": "от 48 000 ₽",
+    "salary_en": "from 48,000 ₽",
+    "requirements": "Диплом по специальности «Химия» или смежное образование, умение работать с лабораторным оборудованием, внимательность.",
+    "requirements_en": "Diploma in Chemistry or a related field; experience with lab equipment; attention to detail.",
+    "schedule": "5/2",
+    "schedule_en": "5/2"
+  },
+  {
+    "id": "engineer",
+    "title": "Инженер-технолог",
+    "title_en": "Process engineer",
+    "salary": "от 85 000 ₽",
+    "salary_en": "from 85,000 ₽",
+    "requirements": "Высшее техническое образование (пищевая промышленность), опыт на сахарном производстве от 3 лет, знание технологических процессов.",
+    "requirements_en": "Higher technical education (food industry); at least 3 years in sugar production; knowledge of process technology.",
+    "schedule": "5/2",
+    "schedule_en": "5/2"
+  },
+  {
+    "id": "logistics",
+    "title": "Специалист по логистике",
+    "title_en": "Logistics specialist",
+    "salary": "от 62 000 ₽",
+    "salary_en": "from 62,000 ₽",
+    "requirements": "Опыт работы с перевозками и складом, знание 1С, коммуникабельность, водительские права категории B.",
+    "requirements_en": "Experience with freight and warehousing; 1C knowledge; communication skills; category B driving license.",
+    "schedule": "5/2",
+    "schedule_en": "5/2"
+  }
+]

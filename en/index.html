@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSC «Liskisahar» — leader of the sugar industry</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    .product-img {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem auto;
+      background: linear-gradient(145deg, #f0ece7, #e8e2db);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+      background: linear-gradient(145deg, #e8e2db, #ddd6ce);
+    }
+    /* FAQ accordion styles */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-text);
+      background: white;
+      transition: var(--transition);
+    }
+    .faq-question:hover {
+      background: #faf8f6;
+    }
+    .faq-question span {
+      flex: 1;
+    }
+    .faq-icon {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      transition: transform 0.3s ease;
+      width: 24px;
+      text-align: center;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      padding: 0 1.5rem;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--color-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .faq-question {
+        padding: 1rem;
+        font-size: 0.9rem;
+      }
+      .faq-answer {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="index" data-lang="en">
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">LS</span>
+        <span>Liskisahar</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Menu</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Home</a></li>
+          <li><a href="products.html" data-nav="products">Products</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a href="clients.html" data-nav="clients">Clients</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+          <li><a href="news.html" data-nav="news">News</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="headerActions">
+        <a href="../index.html" class="btn btn--ghost">RU</a>
+        <div id="authLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero block -->
+    <section class="hero">
+      <div class="hero__bg"></div>
+      <div class="container hero__inner">
+        <h1>Leader of the sugar industry <span style="color: var(--color-accent);">of the Black Earth Region</span></h1>
+        <p class="lead">JSC «Liskisahar» — quality tested by time. Modern beet processing technologies and production of the highest standard since 1965.</p>
+        <a href="about.html" class="btn btn--primary">Learn more →</a>
+      </div>
+    </section>
+
+    <!-- Facts and figures -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>Facts and figures</span></h2>
+        <div class="grid-3">
+          <div class="card stat-card fade-in">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">thousand tons of sugar per year</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">Stable production without seasonal disruptions</p>
+          </div>
+          <div class="card stat-card fade-in">
+            <div class="stat-number">300+</div>
+            <div class="stat-label">employees</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">Experienced team of professionals</p>
+          </div>
+          <div class="card stat-card fade-in">
+            <div class="stat-number">1968</div>
+            <div class="stat-label">year of foundation</div>
+            <p class="stat-description" style="margin-top: 0.5rem; color: var(--color-muted);">More than 55 years in the market</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>Our products</span></h2>
+        <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="../images/sahar.jpg" alt="Granulated sugar" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Granulated sugar</h3>
+            <p>White crystalline sugar of the highest grade. Ideal for confectionery factories, beverages and retail chains.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">GOST 33222-2015</span>
+              <span class="tag">packaging 50 kg</span>
+            </div>
+          </div>
+
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="../images/gom.jpg" alt="Beet pulp" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Beet pulp</h3>
+            <p>Granulated and loose pulp — a valuable feed for cattle. High fiber content.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">feed product</span>
+              <span class="tag">big bags 800 kg</span>
+            </div>
+          </div>
+
+          <div class="card product-card fade-in" style="text-align: center;">
+            <div class="product-img">
+              <img src="../images/patoka.jpg" alt="Molasses" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+            </div>
+            <h3>Molasses</h3>
+            <p>Feed and industrial molasses. Used in livestock farming, yeast production, bioethanol.</p>
+            <div class="product-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+              <span class="tag">sucrose 48%</span>
+              <span class="tag">bulk</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="products.html" class="btn btn--primary">All products →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>Why choose us</span></h2>
+        <div class="grid-3">
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">✅</div>
+            <h3>Quality</h3>
+            <p style="color: var(--color-muted);">Multi-stage control at all production stages.</p>
+          </div>
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚚</div>
+            <h3>Logistics</h3>
+            <p style="color: var(--color-muted);">Rail and road shipments. Own rolling stock.</p>
+          </div>
+          <div class="card fade-in" style="text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌍</div>
+            <h3>Export</h3>
+            <p style="color: var(--color-muted);">Supplies to Kazakhstan, Kyrgyzstan, Tajikistan and other countries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>Frequently asked questions</span></h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How to place an order?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Go to the «Products» section, select the desired product, click «Order», specify the quantity and fill out the form. After placing the order, a manager will contact you.</div>
+          </div>
+         
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Do I need to register to place an order?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Yes, registration is required to place an order. This allows you to track your order history and receive shipment status updates.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How to check my order status?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Log in to your «Personal account», where all orders with current statuses are displayed: new, processing, shipped.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Do you deliver to other regions?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Yes, we deliver products throughout Russia and to CIS countries. Delivery is carried out by road and rail.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How to apply for a job vacancy?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">Go to the «Careers» section, select a suitable position and click «Apply». Fill out the form and attach your resume.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">History</a></li>
+            <li><a href="vacancies.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <ul>
+            <li><a href="products.html">Granulated sugar</a></li>
+            <li><a href="products.html">Pulp</a></li>
+            <li><a href="products.html">Molasses</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contacts</h3>
+          <p>
+            Liski, Zavodskaya str., 1<br>
+            <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br>
+            <a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a>
+          </p>
+        </div>
+        <div>
+          <h3>Social media</h3>
+          <ul>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">VK</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © JSC «Liskisahar», <span id="year"></span>. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const parent = question.parentElement;
+        parent.classList.toggle('active');
+      });
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, signOut } from '../js/supabase.js';
+    
+    async function updateHeader() {
+        const { user } = await getCurrentUser();
+        const authLinks = document.getElementById('authLinks');
+        if (!authLinks) return;
+        
+        if (user) {
+            const userRole = user.user_metadata?.role || 'client';
+            const userPosition = user.user_metadata?.position;
+            let dashboardUrl = '../dashboard.html';
+            if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                dashboardUrl = '../manager.html';
+            }
+            authLinks.innerHTML = `
+                <a href="${dashboardUrl}" class="btn btn--ghost">👤 Personal account</a>
+                <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Logout</button>
+            `;
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = '../index.html';
+            });
+        } else {
+            authLinks.innerHTML = `
+                <a href="../login.html" class="btn btn--ghost">👤 Login</a>
+                <a href="../register.html" class="btn btn--ghost">📝 Register</a>
+            `;
+        }
+    }
+    
+    updateHeader();
+  </script>
+</body>
+</html>

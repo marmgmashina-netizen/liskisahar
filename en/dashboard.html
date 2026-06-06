@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal account — JSC «Liskisahar»</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .orders-table th, .orders-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e8e2db;
+        }
+        .orders-table th {
+            background: #f8f6f3;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: #f0ede8;
+            color: #6e6560;
+        }
+        .status-new { background: #d4edda; color: #155724; }
+        .card {
+            margin-bottom: 2rem;
+        }
+        .section-title-small {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary-dark);
+        }
+        
+        /* Profile editing styles */
+        .profile-edit-form {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+        .profile-edit-form .form-group {
+            margin-bottom: 0.8rem;
+        }
+        .profile-edit-form label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--color-muted);
+        }
+        .profile-edit-form input {
+            width: 100%;
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .profile-edit-form input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        .profile-view-mode p {
+            margin: 0.5rem 0;
+        }
+        .edit-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-small {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body data-page="dashboard" data-lang="en">
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="logo" href="index.html">
+                <span class="logo__mark">LS</span>
+                <span>Liskisahar</span>
+            </a>
+            <button class="nav-toggle" aria-expanded="false">☰ Menu</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" data-nav="index">Home</a></li>
+                    <li><a href="products.html" data-nav="products">Products</a></li>
+                    <li><a href="about.html" data-nav="about">About</a></li>
+                    <li><a href="clients.html" data-nav="clients">Clients</a></li>
+                    <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+                    <li><a href="news.html" data-nav="news">News</a></li>
+                    <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" id="headerActions">
+                <a href="../dashboard.html" class="btn btn--ghost">RU</a>
+                <div id="authLinks"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section section--alt">
+            <div class="container">
+                <h1 class="section-title"><span>Personal account</span></h1>
+                
+                <div id="loading" style="text-align: center; padding: 3rem;">⏳ Loading...</div>
+                
+                <div id="dashboardContent" style="display: none;">
+                    <div class="dashboard-grid">
+                        <!-- Profile with editing capability -->
+                        <div class="card" id="profileCard">
+                            <h2>👤 Profile</h2>
+                            <div id="profileViewMode" class="profile-view-mode">
+                                <p><strong>Name:</strong> <span id="userName"></span></p>
+                                <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                                <p><strong>Phone:</strong> <span id="userPhone">Not specified</span></p>
+                                <p><strong>Company:</strong> <span id="userCompany">Not specified</span></p>
+                                <button id="editProfileBtn" class="btn btn--ghost btn-small">✏️ Edit</button>
+                            </div>
+                            <div id="profileEditMode" style="display: none;">
+                                <form id="profileEditForm">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" id="editFullName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" id="editPhone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        <input type="text" id="editCompany">
+                                    </div>
+                                    <div class="edit-buttons">
+                                        <button type="submit" class="btn btn--primary btn-small">💾 Save</button>
+                                        <button type="button" id="cancelEditBtn" class="btn btn--ghost btn-small">❌ Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h2>📊 Statistics</h2>
+                            <p><strong>Total orders:</strong> <span id="ordersCount">0</span></p>
+                            <p><strong>Total amount:</strong> <span id="ordersTotal">0</span> ₽</p>
+                            <p><strong>Job applications:</strong> <span id="applicationsCount">0</span></p>
+                            <a href="../products.html" class="btn btn--primary" style="margin-top: 1rem; display: inline-block;">🛒 Place order</a>
+                            <a href="../vacancies.html" class="btn btn--ghost" style="margin-top: 1rem; display: inline-block;">📋 Browse vacancies</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2 class="section-title-small">📦 Order history</h2>
+                        <div style="overflow-x: auto;">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr><th>Date</th><th>Product</th><th>Quantity</th><th>Amount</th><th>Status</th></tr>
+                                </thead>
+                                <tbody id="ordersList">
+                                    <tr><td colspan="5">No orders yet</td><\/tr>
+                                </tbody>
+                             </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 2rem;">
+                        <h2 class="section-title-small">📋 My job applications</h2>
+                        <div style="overflow-x: auto;">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr><th>Date</th><th>Vacancy</th><th>Full name</th><th>Status</th></tr>
+                                </thead>
+                                <tbody id="applicationsList">
+                                    <tr><td colspan="4">No applications yet</td><\/tr>
+                                </tbody>
+                             </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div><h3>Company</h3><ul><li><a href="about.html">History</a></li><li><a href="vacancies.html">Careers</a></li><li><a href="news.html">News</a></li></ul></div>
+                <div><h3>Products</h3><ul><li><a href="products.html">Granulated sugar</a></li><li><a href="products.html">Pulp</a></li><li><a href="products.html">Molasses</a></li></ul></div>
+                <div><h3>Contacts</h3><p>Liski, Zavodskaya str., 1<br><a href="tel:+74739100000">+7 (47391) 0-00-00</a><br><a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a></p></div>
+                <div><h3>Social media</h3><ul><li><a href="#">Telegram</a></li><li><a href="#">VK</a></li><li><a href="#">YouTube</a></li></ul></div>
+            </div>
+            <div class="footer-copy">© JSC «Liskisahar», <span id="year"></span>. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { getCurrentUser, getUserProfile, getUserOrders, signOut, getUserApplications, updateUserProfile } from '../js/supabase.js';
+        
+        const loadingDiv = document.getElementById('loading');
+        const contentDiv = document.getElementById('dashboardContent');
+        
+        let currentUser = null;
+        let currentProfile = {};
+        
+        async function loadDashboard() {
+            const { user } = await getCurrentUser();
+            
+            if (!user) {
+                window.location.href = '../login.html';
+                return;
+            }
+            
+            currentUser = user;
+            
+            try {
+                const [profileResult, ordersResult, applicationsResult] = await Promise.all([
+                    getUserProfile(user.id),
+                    getUserOrders(user.id),
+                    getUserApplications(user.id)
+                ]);
+                
+                if (profileResult.error === '401' || ordersResult.error === '401' || applicationsResult.error === '401') {
+                    console.log('Session expired, redirecting to login...');
+                    localStorage.removeItem('supabase_session');
+                    window.location.href = '../login.html';
+                    return;
+                }
+                
+                currentProfile = profileResult.data || {};
+                const orders = Array.isArray(ordersResult.data) ? ordersResult.data : [];
+                const applications = Array.isArray(applicationsResult.data) ? applicationsResult.data : [];
+                
+                // Update profile display
+                updateProfileDisplay();
+                
+                // Fill edit form
+                const editFullName = document.getElementById('editFullName');
+                const editPhone = document.getElementById('editPhone');
+                const editCompany = document.getElementById('editCompany');
+                if (editFullName) editFullName.value = currentProfile.full_name || user.user_metadata?.full_name || '';
+                if (editPhone) editPhone.value = currentProfile.phone || '';
+                if (editCompany) editCompany.value = currentProfile.company || '';
+                
+                // Orders statistics
+                const ordersCount = orders.length;
+                const ordersTotal = orders.reduce((sum, order) => sum + (order.total_price || 0), 0);
+                document.getElementById('ordersCount').textContent = ordersCount;
+                document.getElementById('ordersTotal').textContent = ordersTotal.toLocaleString('ru-RU');
+                document.getElementById('applicationsCount').textContent = applications.length;
+                
+                // Fill orders
+                const ordersList = document.getElementById('ordersList');
+                if (orders.length > 0) {
+                    ordersList.innerHTML = orders.map(order => `
+                        <tr>
+                            <td>${new Date(order.created_at).toLocaleDateString('ru-RU')}</td>
+                            <td>${order.product_name}</td>
+                            <td>${order.quantity} kg<\/td>
+                            <td>${order.total_price.toLocaleString('ru-RU')} ₽<\/td>
+                            <td><span class="status-badge status-new">${order.status}<\/span><\/td>
+                        </tr>
+                    `).join('');
+                } else {
+                    ordersList.innerHTML = '<tr><td colspan="5">You have no orders yet. <a href="../products.html">Place your first order</a><\/td><\/tr>';
+                }
+                
+                function getStatusText(status) {
+                    const statusMap = {
+                        'новая': '🕒 Under review',
+                        'рассматривается': '📋 In progress',
+                        'принята': '✅ Accepted',
+                        'отклонена': '❌ Rejected'
+                    };
+                    return statusMap[status] || status;
+                }
+                
+                // Fill applications
+                const applicationsList = document.getElementById('applicationsList');
+                if (applications.length > 0) {
+                    applicationsList.innerHTML = applications.map(app => `
+                        <tr>
+                            <td>${new Date(app.created_at).toLocaleDateString('ru-RU')}</td>
+                            <td>${app.vacancy_title}</td>
+                            <td>${app.full_name || '—'}</td>
+                            <td><span class="status-badge status-new">${getStatusText(app.status)}<\/span><\/td>
+                        </tr>
+                    `).join('');
+                } else {
+                    applicationsList.innerHTML = '<tr><td colspan="4">You have no applications yet. <a href="../vacancies.html">Apply for a vacancy</a><\/td><\/tr>';
+                }
+                
+                loadingDiv.style.display = 'none';
+                contentDiv.style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                localStorage.removeItem('supabase_session');
+                alert('Session expired. Please log in again.');
+                window.location.href = '../login.html';
+            }
+        }
+        
+        function updateProfileDisplay() {
+            const userNameSpan = document.getElementById('userName');
+            const userEmailSpan = document.getElementById('userEmail');
+            const userPhoneSpan = document.getElementById('userPhone');
+            const userCompanySpan = document.getElementById('userCompany');
+            
+            if (userNameSpan) userNameSpan.textContent = currentProfile.full_name || currentUser?.user_metadata?.full_name || '—';
+            if (userEmailSpan) userEmailSpan.textContent = currentUser?.email || '—';
+            if (userPhoneSpan) userPhoneSpan.textContent = currentProfile.phone || 'Not specified';
+            if (userCompanySpan) userCompanySpan.textContent = currentProfile.company || 'Not specified';
+        }
+        
+        // Profile editing
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const profileViewMode = document.getElementById('profileViewMode');
+        const profileEditMode = document.getElementById('profileEditMode');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const profileEditForm = document.getElementById('profileEditForm');
+        
+        if (editProfileBtn) {
+            editProfileBtn.addEventListener('click', () => {
+                if (profileViewMode) profileViewMode.style.display = 'none';
+                if (profileEditMode) profileEditMode.style.display = 'block';
+            });
+        }
+        
+        if (cancelEditBtn) {
+            cancelEditBtn.addEventListener('click', () => {
+                if (profileViewMode) profileViewMode.style.display = 'block';
+                if (profileEditMode) profileEditMode.style.display = 'none';
+                const editFullName = document.getElementById('editFullName');
+                const editPhone = document.getElementById('editPhone');
+                const editCompany = document.getElementById('editCompany');
+                if (editFullName) editFullName.value = currentProfile.full_name || currentUser?.user_metadata?.full_name || '';
+                if (editPhone) editPhone.value = currentProfile.phone || '';
+                if (editCompany) editCompany.value = currentProfile.company || '';
+            });
+        }
+        
+        if (profileEditForm) {
+            profileEditForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('editFullName')?.value.trim();
+                const phone = document.getElementById('editPhone')?.value.trim();
+                const company = document.getElementById('editCompany')?.value.trim();
+                
+                if (!fullName) {
+                    alert('Name is required');
+                    return;
+                }
+                
+                const { error } = await updateUserProfile(currentUser.id, fullName, phone, company);
+                
+                if (error) {
+                    alert('Error saving profile: ' + (error.message || error));
+                    return;
+                }
+                
+                currentProfile.full_name = fullName;
+                currentProfile.phone = phone;
+                currentProfile.company = company;
+                
+                updateProfileDisplay();
+                
+                if (profileViewMode) profileViewMode.style.display = 'block';
+                if (profileEditMode) profileEditMode.style.display = 'none';
+                
+                alert('✅ Profile updated successfully!');
+            });
+        }
+        
+        // Logout button in profile
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                await signOut();
+                window.location.href = '../index.html';
+            });
+        }
+        
+        loadDashboard();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script type="module">
+        import { getCurrentUser, signOut } from '../js/supabase.js';
+        
+        async function updateHeader() {
+            const { user } = await getCurrentUser();
+            const authLinks = document.getElementById('authLinks');
+            if (!authLinks) return;
+            
+            if (user) {
+                const userRole = user.user_metadata?.role || 'client';
+                const userPosition = user.user_metadata?.position;
+                let dashboardUrl = '../dashboard.html';
+                if (userRole === 'employee' && (userPosition === 'manager' || userPosition === 'hr' || userPosition === 'sales_manager')) {
+                    dashboardUrl = '../manager.html';
+                }
+                authLinks.innerHTML = `
+                    <a href="${dashboardUrl}" class="btn btn--ghost">👤 Account</a>
+                    <button id="headerLogoutBtn" class="btn btn--ghost">🚪 Logout</button>
+                `;
+                const headerLogoutBtn = document.getElementById('headerLogoutBtn');
+                if (headerLogoutBtn) {
+                    headerLogoutBtn.addEventListener('click', async () => {
+                        await signOut();
+                        window.location.href = '../index.html';
+                    });
+                }
+            } else {
+                authLinks.innerHTML = `
+                    <a href="../login.html" class="btn btn--ghost">👤 Login</a>
+                    <a href="../register.html" class="btn btn--ghost">📝 Register</a>
+                `;
+            }
+        }
+        
+        updateHeader();
+    </script>
+</body>
+</html>
